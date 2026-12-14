@@ -43,3 +43,12 @@ python descriptors.py --data data
 ```
 
 The results files are `cv_results.csv` (per-fold values, mean and std of MAE, RMSE, MSE, R², SSIM and MC-dropout variance) and `ablation_results.csv`.
+
+### Data Availability
+
+The dataset used in this study will be available from the
+corresponding author upon reasonable request for research
+purposes following publication.
+
+Contact details will be provided upon publication to
+preserve anonymity during the peer-review process.
