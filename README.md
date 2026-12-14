@@ -43,26 +43,3 @@ python descriptors.py --data data
 ```
 
 The results files are `cv_results.csv` (per-fold values, mean and std of MAE, RMSE, MSE, R², SSIM and MC-dropout variance) and `ablation_results.csv`.
-
-## Configuration
-
-| | VAE | GAN |
-|---|---|---|
-| Architecture | Table I; latent dimension 4 | G: 3 → 16 → 32 → 4 (ReLU, linear output); D: 4 → 256 → 128 → 64 → 1 (ReLU, dropout 0.3, sigmoid) |
-| Loss | per-image summed BCE + KL, β = 1 | binary cross-entropy, Eqs. (7)–(8) |
-| Optimizer | Adam, lr 1e-4, gradient-norm clip 1.0 | Adam, lr 1e-3 (G and D) |
-| Batch / epochs | 32 / 5000 | 1 / 100 |
-| Other | dropout 0.15 (also used for 30 MC-dropout passes); log-variance clipped to [−10, 10] | trained on the encoder means µ(x) |
-
-Screening (Sec. II-J): 7–12 GHz on a 50-segment grid; absorption > 80 % over a contiguous band of at least 1.5 GHz at normal incidence, and > 80 % over that band up to 45°.
-
-## Relation to the published results
-
-This is a clean implementation that follows the manuscript. It was not used to produce the results reported in the paper. It differs from the original research code as follows:
-
-- One VAE (Table I, latent dimension 4) is used throughout. In the original code, the GAN was trained on the mean and log-variance of a separate VAE with a 2-D latent space.
-- The GAN is trained on the encoder means of this VAE. Its discriminator has one output, as in Table I; the original discriminator had three.
-- The GAN is implemented in Keras; the original was in PyTorch.
-- DXF export keeps the image orientation and scales to the unit-cell period. The original mirrored the image vertically and used unit pixels.
-- `screen.py` implements the criteria of Sec. II-J; in the original work, this screening was done in CST.
-- The ablation and cross-validation use seeded data splits.
