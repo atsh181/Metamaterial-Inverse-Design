@@ -1,10 +1,3 @@
-"""Screen simulated absorption spectra against the design criteria (Sec. II-J).
-
-Input: one CSV per design exported from CST. The first column is frequency in GHz;
-each further column is one incidence angle, with the angle in degrees as its header
-(e.g. freq,0,15,30,45). Values are absorption in [0, 1], or S11 in dB with --s11-db,
-in which case A = 1 - |S11|^2 (grounded absorber, S21 = 0).
-"""
 import argparse
 import csv
 
