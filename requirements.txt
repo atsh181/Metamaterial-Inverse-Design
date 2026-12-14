@@ -1,0 +1,8 @@
+tensorflow>=2.16
+keras>=3.3
+numpy
+scipy
+pillow
+matplotlib
+scikit-image>=0.26
+ezdxf
