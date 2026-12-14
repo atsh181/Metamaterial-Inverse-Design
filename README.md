@@ -46,9 +46,6 @@ The results files are `cv_results.csv` (per-fold values, mean and std of MAE, RM
 
 ## Data Availability
 
-The repository includes an extended set of representative
-unit-cell geometries for testing and exploring the framework.
-The original training dataset is available upon reasonable
-request following publication.
-
-Contact information will be provided upon publication.
+The dataset used in this study will be available from
+the corresponding author upon reasonable request
+following publication.
