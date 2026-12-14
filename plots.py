@@ -1,4 +1,4 @@
-"""Figures from the outputs of the training scripts.
+"""
 
   python plots.py cv        --run runs/cv          training loss (mean +/- std) and uncertainty panel
   python plots.py gan       --run runs/gan         generator and discriminator losses
