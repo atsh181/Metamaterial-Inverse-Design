@@ -1,6 +1,6 @@
 # VAE–GAN inverse design of metamaterial absorbers
 
-Implementation of the method in *Automatic Inverse Design of Metamaterial Absorbers via Variational Latent Manifold Learning and Generative Modeling* (IEEE Transactions on Artificial Intelligence, under review).
+Implementation of the method in *Automatic Inverse Design of Metamaterial Absorbers via Variational Latent Manifold Learning and Generative Modeling* .
 
 A VAE learns a 4-D latent manifold of unit-cell geometry images. A GAN learns the distribution of the encoded latent vectors. Generated latent vectors are decoded into candidate geometries, which are exported for full-wave validation in CST Microwave Studio.
 
