@@ -25,11 +25,16 @@ The methodology separates three principal stages:
 Candidate selection is governed by electromagnetic performance
 criteria evaluated in CST Microwave Studio.
 
-## Geometric Design Space
+## MAG-500 Dataset
 
-The dataset encompasses multiple topology families of metamaterial
-unit cells, including square and circular resonators, concentric
-structures, frequency-selective surfaces (FSS), and multi-resonator
+**MAG-500 (Metamaterial Absorber Geometry Dataset)** is a collection
+of planar metamaterial unit-cell geometries developed for
+electromagnetic inverse design, latent representation learning,
+and deep generative modeling.
+
+The dataset encompasses multiple topology families, including
+square and circular resonators, concentric structures,
+frequency-selective surfaces (FSS), and multi-resonator
 configurations.
 
 Unlike conventional parameterized datasets, the geometric design
@@ -38,33 +43,31 @@ predefined topology.
 
 Structural variations include resonator dimensions, metallic
 connectivity, slot widths, spatial arrangements, symmetry,
-and metal coverage.
+anisotropy, and metal coverage.
 
 All geometries are mapped to a normalized 128 × 128 × 3
 image representation prior to latent-space learning.
 
-## Dataset Ownership and Citation
+**Dataset access:** [MAG-500](./MAG-500/)
 
-The geometry dataset was developed by the authors as part of
-their research on electromagnetic metamaterial absorbers and
-is the intellectual property of the research team.
+**Dataset documentation:** [MAG-500 README](./MAG-500/README.md)
 
-The dataset is made publicly available to support scientific
-reproducibility and further research in data-driven
-electromagnetic inverse design.
+## Dataset Ownership and Availability
 
-The accompanying provenance manifest distinguishes recovered
-research images from subsequently generated supplementary
-geometries. Supplementary geometries were not used to obtain
-the originally reported experimental results.
+MAG-500 was developed as part of the authors' research on
+electromagnetic metamaterial absorbers and is the intellectual
+property of the research team.
 
-Researchers using the dataset, either in its original form
-or as a basis for further developments, are requested to
-cite the associated manuscript and acknowledge the original
-source.
+The collection is publicly available to support further research
+in electromagnetic inverse design, geometric representation
+learning, and latent-space generative modeling.
 
-Dataset repository:
-https://github.com/atsh181/Metamaterial-Inverse-Design/
+The released collection includes subsequently generated geometry
+samples and is not an exact archival copy of the dataset used
+to obtain the originally reported experimental results.
+
+Researchers using or extending MAG-500 are requested to cite
+the associated manuscript and acknowledge the original source.
 
 ## Network Configuration
 
@@ -102,16 +105,17 @@ The implementation supports both a common image directory
 and predefined cross-validation folds.
 
 ```text
-data/
+MAG-500/
     1.png
     2.png
     ...
+    500.png
 ```
 
 Alternatively:
 
 ```text
-data/
+MAG-500/
     fold_1/
     fold_2/
     ...
@@ -130,7 +134,7 @@ from the supplied data.
 ### Reconstruction Performance and Epistemic Uncertainty
 
 ```bash
-python cross_validate.py --data data --out runs/cv
+python cross_validate.py --data MAG-500 --out runs/cv
 ```
 
 Reconstruction performance is evaluated using mean absolute
@@ -145,7 +149,7 @@ estimates for reconstructed geometries.
 ### Sensitivity Analysis
 
 ```bash
-python ablation.py --data data --out runs/ablation
+python ablation.py --data MAG-500 --out runs/ablation
 ```
 
 The implementation supports training-set size analysis and
@@ -158,7 +162,7 @@ capacity, dataset size, and geometric reconstruction fidelity.
 ### Variational Representation Learning
 
 ```bash
-python train_vae.py --data data --out runs/vae
+python train_vae.py --data MAG-500 --out runs/vae
 ```
 
 The VAE learns a probabilistic representation of the geometric
@@ -168,7 +172,7 @@ regularization.
 ### Adversarial Latent Distribution Learning
 
 ```bash
-python train_gan.py --data data --vae runs/vae --out runs/gan
+python train_gan.py --data MAG-500 --vae runs/vae --out runs/gan
 ```
 
 The generator learns to synthesize latent vectors consistent
@@ -193,8 +197,11 @@ Decoded geometries are exported as DXF files for subsequent
 full-wave electromagnetic analysis in CST Microwave Studio.
 
 ```bash
-python export_dxf.py runs/generated/design_001.png design_001.dxf --period <unit-cell period>
+python export_dxf.py runs/generated/design_001.png design_001.dxf --period UNIT_CELL_PERIOD
 ```
+
+Replace `UNIT_CELL_PERIOD` with the numerical value of the
+physical unit-cell period.
 
 The absorption coefficient is defined as:
 
@@ -234,7 +241,7 @@ generation and excludes downstream CST validation.
 
 ## Morphological Characterization
 
-The geometric coverage of the dataset is characterized using
+The geometric coverage of MAG-500 can be characterized using
 topology-independent morphological descriptors:
 
 - Number of connected components
@@ -244,7 +251,7 @@ topology-independent morphological descriptors:
 - Distance-transform-based local feature widths
 
 ```bash
-python descriptors.py --data data
+python descriptors.py --data MAG-500
 ```
 
 These descriptors characterize structural complexity,
@@ -292,21 +299,23 @@ outputs:
 
 ## Citation
 
-When using the methodology, source code, or geometry dataset
-provided in this repository, please cite the associated
-manuscript:
+When using the methodology, source code, or MAG-500 dataset,
+please cite the associated manuscript:
 
 **Automatic Inverse Design of Metamaterial Absorbers via
 Variational Latent Manifold Learning and Generative Modeling.**
 
 IEEE Transactions on Artificial Intelligence.
 
-Repository:
+**Code repository:**
+
 https://github.com/atsh181/Metamaterial-Inverse-Design/
+
+**Dataset:** [MAG-500](./MAG-500/)
 
 ## Acknowledgment
 
-The methodology, source code, and geometry dataset were
+The methodology, source code, and MAG-500 dataset were
 developed as part of the authors' research on generative
 modeling and electromagnetic inverse design.
 
