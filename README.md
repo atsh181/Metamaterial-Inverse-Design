@@ -50,8 +50,6 @@ image representation prior to latent-space learning.
 
 **Dataset access:** [MAG-500](./MAG-500/)
 
-**Dataset documentation:** [MAG-500 README](./MAG-500/README.md)
-
 ## Dataset Ownership and Availability
 
 MAG-500 was developed as part of the authors' research on
@@ -61,10 +59,6 @@ property of the research team.
 The collection is publicly available to support further research
 in electromagnetic inverse design, geometric representation
 learning, and latent-space generative modeling.
-
-The released collection includes subsequently generated geometry
-samples and is not an exact archival copy of the dataset used
-to obtain the originally reported experimental results.
 
 Researchers using or extending MAG-500 are requested to cite
 the associated manuscript and acknowledge the original source.
