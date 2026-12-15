@@ -6,8 +6,6 @@ This repository provides the implementation of the method presented in:
 **Automatic Inverse Design of Metamaterial Absorbers via
 Variational Latent Manifold Learning and Generative Modeling**
 
-IEEE Transactions on Artificial Intelligence
-
 ## Overview
 
 The proposed framework combines variational autoencoders (VAEs)
