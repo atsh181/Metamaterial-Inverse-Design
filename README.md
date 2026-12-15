@@ -230,42 +230,6 @@ Candidate geometries satisfying the prescribed electromagnetic
 performance criteria are retained. Otherwise, new latent
 samples are generated and evaluated.
 
-The reported neural inference time refers to candidate
-generation and excludes downstream CST validation.
-
-## Morphological Characterization
-
-The geometric coverage of MAG-500 can be characterized using
-topology-independent morphological descriptors:
-
-- Number of connected components
-- Euler characteristic
-- Metallic area fraction
-- Shape anisotropy
-- Distance-transform-based local feature widths
-
-```bash
-python descriptors.py --data MAG-500
-```
-
-These descriptors characterize structural complexity,
-connectivity, geometric elongation, and spatial coverage
-independently of topology-specific parameterizations.
-
-## Latent-Space Interpretability
-
-Latent traversals are performed by varying individual latent
-coordinates within the interval [-3, 3] while keeping the
-remaining coordinates fixed.
-
-The decoded configurations provide a qualitative assessment
-of the geometric variations captured by the learned manifold,
-including connectivity, radial symmetry, enclosure, topology,
-and spatial distribution of metallic features.
-
-The traversal analysis is restricted to geometric interpretation
-and does not establish a direct correspondence between individual
-latent coordinates and electromagnetic response parameters.
 
 ## Visualization
 
@@ -298,8 +262,6 @@ please cite the associated manuscript:
 
 **Automatic Inverse Design of Metamaterial Absorbers via
 Variational Latent Manifold Learning and Generative Modeling.**
-
-IEEE Transactions on Artificial Intelligence.
 
 **Code repository:**
 
